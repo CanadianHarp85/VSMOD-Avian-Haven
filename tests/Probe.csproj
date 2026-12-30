@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><AssemblyName>AvProbe</AssemblyName><NoWarn>$(NoWarn);CS8632;CS0436</NoWarn></PropertyGroup>
+<ItemGroup>
+<Reference Include="$(OwlDll)" Private="false"/>
+<Reference Include="$(GameDir)/VintagestoryAPI.dll" Private="false"/><Reference Include="$(GameDir)/VintagestoryLib.dll" Private="false"/>
+<Reference Include="$(GameDir)/Mods/VSEssentials.dll" Private="false"/><Reference Include="$(GameDir)/Mods/VSSurvivalMod.dll" Private="false"/>
+</ItemGroup></Project>

@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
-<ItemGroup><Reference Include="VintagestoryAPI" HintPath="$(APPDATA)/Vintagestory/VintagestoryAPI.dll" Private="false"/><Reference Include="VSEssentials" HintPath="$(APPDATA)/Vintagestory/Mods/VSEssentials.dll" Private="false"/><Reference Include="VSSurvivalMod" HintPath="$(APPDATA)/Vintagestory/Mods/VSSurvivalMod.dll" Private="false"/></ItemGroup>
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+<!-- The version is part of the assembly name so a new build loads even when the game was not restarted. -->
+<ModVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/modinfo.json')), '"version":\s*"([^"]+)"').Groups[1].Value)</ModVersion>
+<AssemblyName>AvianHaven.$(ModVersion)</AssemblyName><RootNamespace>Owlwood</RootNamespace>
+<GameDir Condition="'$(GameDir)'==''">$(APPDATA)/Vintagestory</GameDir></PropertyGroup>
+<ItemGroup><Compile Remove="tests/**"/></ItemGroup>
+<ItemGroup><Reference Include="VintagestoryAPI" HintPath="$(GameDir)/VintagestoryAPI.dll" Private="false"/><Reference Include="VSEssentials" HintPath="$(GameDir)/Mods/VSEssentials.dll" Private="false"/><Reference Include="VSSurvivalMod" HintPath="$(GameDir)/Mods/VSSurvivalMod.dll" Private="false"/></ItemGroup>
 </Project>

@@ -3,25 +3,25 @@
  "width": 3,
  "height": 2,
  "ingredients": {
-  "S": {
+  "W": {
    "type": "item",
-   "code": "game:stick",
-   "quantity": 6
+   "code": "game:plank-*",
+   "quantity": 8
   },
   "F": {
    "type": "item",
    "code": "game:flaxfibers",
    "quantity": 8
   },
-  "W": {
-   "type": "item",
-   "code": "game:plank-*",
-   "quantity": 8
-  },
   "B": {
    "type": "block",
    "code": "game:bowl-*-fired",
    "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 6
   },
   "G": {
    "type": "item",

@@ -38,6 +38,9 @@
  },
  "entityClass": "AvianPlans",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

@@ -36,6 +36,14 @@
     "triggeredBy": {
      "defaultAnim": true
     }
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "animationSpeed": 1.2,
+    "blendMode": "Average",
+    "weight": 10,
+    "easeOutSpeed": 0
    }
   ]
  },

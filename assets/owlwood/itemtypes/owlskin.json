@@ -1,6 +1,9 @@
 {
  "code": "owlskin",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

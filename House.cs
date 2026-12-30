@@ -2,6 +2,8 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Datastructures;
+using Vintagestory.API.Config;
+using Vintagestory.API.Server;
 using System.Text;
 
 namespace Owlwood;
@@ -13,13 +15,28 @@ public class Mount : Block {
         bool valid=wall?face.IsHorizontal:path.Contains("tall")?face==BlockFacing.DOWN:
             path.Contains("gazebo")?!face.IsHorizontal:face==BlockFacing.UP;
         var support=s.Position.AddCopy(face.Opposite);
-        if(!valid || w.BlockAccessor.GetBlock(support).Id==0){fail="requiresattachable";return false;}
+        if(!valid || !Holds(w.BlockAccessor,support)){fail="requiresattachable";return false;}
         if(wall){
             var oriented=w.GetBlock(CodeWithParts(face.Code));
             if(!oriented.CanPlaceBlock(w,p,s,ref fail))return false;
             return oriented.DoPlaceBlock(w,p,s,stack);
         }
         return base.TryPlaceBlock(w,p,stack,s,ref fail);
+    }
+    /// <summary>Anything sturdy works, fence posts included. Air, water and grass do not.</summary>
+    static bool Holds(IBlockAccessor a,BlockPos p){
+        var b=a.GetBlock(p);
+        return b.Id!=0 && b.Replaceable<6000 && b.GetCollisionBoxes(a,p)?.Length>0;
+    }
+    bool Supported(IBlockAccessor a,BlockPos p){
+        var path=Code.Path;
+        if(path.StartsWith("birdhouse-") && !path.Contains("aframe") && !path.Contains("nest"))
+            return Holds(a,p.AddCopy(BlockFacing.FromCode(LastCodePart()).Opposite));
+        return !path.Contains("tall") && Holds(a,p.DownCopy()) || (path.Contains("tall") || path.Contains("gazebo")) && Holds(a,p.UpCopy());
+    }
+    public override void OnNeighbourBlockChange(IWorldAccessor w,BlockPos pos,BlockPos neighbour){
+        base.OnNeighbourBlockChange(w,pos,neighbour);
+        if(w.Side==EnumAppSide.Server && !Supported(w.BlockAccessor,pos))w.BlockAccessor.BreakBlock(pos,null);
     }
 }
 public class House : BlockEntity {
@@ -39,7 +56,14 @@ public class House : BlockEntity {
             _=>"owlwood:feather-"+parts[2]
         };
         var item=Api.World.GetItem(new AssetLocation(code));
-        if(item!=null)Api.World.SpawnItemEntity(new ItemStack(item),Pos.ToVec3d().Add(.5,1.1,.5));
+        if(item!=null)Api.World.SpawnItemEntity(new ItemStack(item),DropSpot());
+    }
+    /// <summary>In front of the entrance when that is free, so rewards do not get stuck in a ceiling.</summary>
+    Vec3d DropSpot(){
+        var front=BlockFacing.FromCode(Block.LastCodePart()) ?? BlockFacing.NORTH;
+        var acc=Api.World.BlockAccessor;var p=Pos.AddCopy(front);
+        bool free=!(acc.GetBlock(p).GetCollisionBoxes(acc,p)?.Length>0);
+        return Pos.ToVec3d().Add(.5+(free?front.Normali.X*.75:0),free?.3:1.1,.5+(free?front.Normali.Z*.75:0));
     }
     double next=double.MaxValue;
     public override void OnBlockPlaced(ItemStack stack){base.OnBlockPlaced(stack);next=Api.World.Calendar.TotalDays+1;MarkDirty();}
@@ -69,9 +93,18 @@ public class Book : Item {
             if(clear){best=dot;seen=(Animal)e;if(target?.Entity==e)break;}
         }
         if(seen!=null){
-            slot.Itemstack.Attributes.SetString("seen-"+seen.Code.Path,Vintagestory.API.Config.Lang.Get("owlwood:entity-"+seen.Code.Path));
+            var key="seen-"+seen.Code.Path;
+            var name=Lang.Get("owlwood:entity-"+seen.Code.Path);
+            bool known=slot.Itemstack.Attributes.HasAttribute(key);
+            slot.Itemstack.Attributes.SetString(key,name);
             slot.MarkDirty();
-        }
+            int n=slot.Itemstack.Attributes.Count(k=>k.Key.StartsWith("seen-"));
+            Tell(by,Lang.Get(known?"owlwood:book-known":"owlwood:book-new",name,n));
+        } else Tell(by,Lang.Get("owlwood:book-none"));
+    }
+    static void Tell(EntityAgent by,string text){
+        if((by as EntityPlayer)?.Player is IServerPlayer p && p.ConnectionState==EnumClientState.Playing)
+            p.SendMessage(GlobalConstants.InfoLogChatGroup,text,EnumChatType.Notification);
     }
     public override void GetHeldItemInfo(ItemSlot slot,StringBuilder text,IWorldAccessor w,bool debug){
         base.GetHeldItemInfo(slot,text,w,debug);

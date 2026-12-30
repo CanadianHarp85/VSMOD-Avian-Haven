@@ -31,11 +31,27 @@
    {
     "code": "idle",
     "animation": "idle",
-    "animationSpeed": 1,
+    "animationSpeed": 0.5,
     "blendMode": "Average",
     "triggeredBy": {
      "defaultAnim": true
     }
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "animationSpeed": 1.6,
+    "blendMode": "Average",
+    "easeInSpeed": 8,
+    "easeOutSpeed": 8
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "animationSpeed": 1.2,
+    "blendMode": "Average",
+    "weight": 10,
+    "easeOutSpeed": 0
    }
   ]
  },

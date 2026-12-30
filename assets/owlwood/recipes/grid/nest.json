@@ -3,14 +3,14 @@
  "width": 3,
  "height": 2,
  "ingredients": {
-  "S": {
-   "type": "item",
-   "code": "game:stick",
-   "quantity": 1
-  },
   "F": {
    "type": "item",
    "code": "game:flaxfibers",
+   "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
    "quantity": 1
   }
  },

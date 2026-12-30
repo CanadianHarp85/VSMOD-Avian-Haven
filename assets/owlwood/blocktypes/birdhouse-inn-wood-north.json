@@ -38,6 +38,9 @@
  },
  "entityClass": "AvianHouse",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

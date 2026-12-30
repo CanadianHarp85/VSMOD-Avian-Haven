@@ -8,14 +8,14 @@
    "code": "game:paper-parchment",
    "quantity": 1
   },
-  "S": {
-   "type": "item",
-   "code": "game:stick",
-   "quantity": 1
-  },
   "F": {
    "type": "item",
    "code": "game:flaxfibers",
+   "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
    "quantity": 1
   }
  },

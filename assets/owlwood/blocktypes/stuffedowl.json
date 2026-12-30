@@ -3,6 +3,9 @@
  "entityClass": "OwlwoodGardenOwl",
  "blockMaterial": "Wood",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

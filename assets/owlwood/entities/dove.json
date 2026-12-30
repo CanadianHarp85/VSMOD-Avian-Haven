@@ -8,10 +8,10 @@
  ],
  "weight": 1,
  "hitboxSize": {
-  "x": 0.3128,
-  "y": 0.3536
+  "x": 0.4,
+  "y": 0.48
  },
- "eyeHeight": 0.2584,
+ "eyeHeight": 0.36,
  "client": {
   "renderer": "Shape",
   "shape": {
@@ -31,14 +31,30 @@
    {
     "code": "idle",
     "animation": "idle",
-    "animationSpeed": 1,
+    "animationSpeed": 0.5,
     "blendMode": "Average",
     "triggeredBy": {
      "defaultAnim": true
     }
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "animationSpeed": 2.4,
+    "blendMode": "Average",
+    "easeInSpeed": 8,
+    "easeOutSpeed": 8
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "animationSpeed": 1.2,
+    "blendMode": "Average",
+    "weight": 10,
+    "easeOutSpeed": 0
    }
   ],
-  "size": 0.68
+  "size": 0.8
  },
  "server": {
   "behaviors": [

@@ -30,6 +30,9 @@
   "z2": 0.84375
  },
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

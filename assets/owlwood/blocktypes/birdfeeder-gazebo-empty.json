@@ -21,12 +21,12 @@
  "lightabsorption": 0,
  "resistance": 0.6,
  "collisionbox": {
-  "x1": 0.03125,
+  "x1": 0.14,
   "y1": 0,
-  "z1": 0.03125,
-  "x2": 0.96875,
-  "y2": 1.0,
-  "z2": 0.96875
+  "z1": 0.14,
+  "x2": 0.86,
+  "y2": 1,
+  "z2": 0.86
  },
  "selectionbox": {
   "x1": 0.03125,
@@ -38,6 +38,9 @@
  },
  "entityClass": "AvianFood",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

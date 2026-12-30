@@ -8,6 +8,11 @@
    "code": "game:plank-*",
    "quantity": 5
   },
+  "I": {
+   "type": "item",
+   "code": "owlwood:petals-orange",
+   "quantity": 1
+  },
   "S": {
    "type": "item",
    "code": "game:stick",
@@ -16,11 +21,6 @@
   "G": {
    "type": "item",
    "code": "owlwood:chickenfeed",
-   "quantity": 1
-  },
-  "I": {
-   "type": "item",
-   "code": "owlwood:petals-orange",
    "quantity": 1
   }
  },

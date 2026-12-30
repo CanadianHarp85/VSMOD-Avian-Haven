@@ -38,6 +38,9 @@
  },
  "entityClass": "AvianFood",
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

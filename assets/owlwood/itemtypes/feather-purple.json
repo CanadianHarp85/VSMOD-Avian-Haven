@@ -5,6 +5,9 @@
   "base": "owlwood:item/feather-purple"
  },
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

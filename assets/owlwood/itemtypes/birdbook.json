@@ -5,6 +5,9 @@
   "base": "owlwood:item/birdbook"
  },
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

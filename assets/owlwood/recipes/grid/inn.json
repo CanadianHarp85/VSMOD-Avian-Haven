@@ -3,29 +3,29 @@
  "width": 3,
  "height": 2,
  "ingredients": {
-  "S": {
+  "W": {
    "type": "item",
-   "code": "game:stick",
-   "quantity": 4
+   "code": "game:plank-*",
+   "quantity": 12
   },
   "F": {
    "type": "item",
    "code": "game:flaxfibers",
    "quantity": 12
   },
-  "W": {
+  "H": {
+   "type": "block",
+   "code": "game:hay-normal-ud",
+   "quantity": 1
+  },
+  "S": {
    "type": "item",
-   "code": "game:plank-*",
-   "quantity": 12
+   "code": "game:stick",
+   "quantity": 4
   },
   "G": {
    "type": "item",
    "code": "owlwood:chickenfeed",
-   "quantity": 1
-  },
-  "H": {
-   "type": "block",
-   "code": "game:hay-normal-ud",
    "quantity": 1
   }
  },

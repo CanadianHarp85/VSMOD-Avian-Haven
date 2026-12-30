@@ -1,8 +1,10 @@
 import json,zipfile
 from pathlib import Path
-with zipfile.ZipFile('AvianHaven_0.3.0.zip') as z:
+version=json.loads(Path('modinfo.json').read_text())['version']
+def names_in(els):return {e['name'] for e in els}|{n for e in els for n in names_in(e.get('children',[]))}
+with zipfile.ZipFile(next(Path('releases').glob(f'*_m{version}_*.zip'))) as z:
     assert z.testzip() is None
-    assert b'Avian test inventory' not in z.read('Owl.dll')
+    assert b'Avian test inventory' not in z.read(f'AvianHaven.{version}.dll')
     files={n:json.loads(z.read(n)) for n in z.namelist() if n.endswith('.json')}
     codes={o['code'] for n,o in files.items() if '/itemtypes/' in n or '/blocktypes/' in n}
     entities=[o for n,o in files.items() if '/entities/' in n]
@@ -19,7 +21,7 @@ with zipfile.ZipFile('AvianHaven_0.3.0.zip') as z:
         if '/shapes/' in n:
             for texture in o['textures'].values():
                 assert 'assets/owlwood/textures/'+texture[8:]+'.png' in z.namelist(),texture
-            names=[e['name'] for e in o['elements']]
+            names=names_in(o['elements'])
             for a in o.get('animations',[]):
-                for frame in a['keyframes']:assert set(frame['elements'])<=set(names)
+                for frame in a['keyframes']:assert set(frame['elements'])<=names
     print(len(files),'JSON files verified')

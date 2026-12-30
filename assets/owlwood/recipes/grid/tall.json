@@ -3,9 +3,9 @@
  "width": 1,
  "height": 3,
  "ingredients": {
-  "B": {
-   "type": "block",
-   "code": "game:bowl-*-fired",
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
    "quantity": 4
   },
   "G": {
@@ -13,9 +13,9 @@
    "code": "owlwood:chickenfeed",
    "quantity": 4
   },
-  "F": {
-   "type": "item",
-   "code": "game:flaxfibers",
+  "B": {
+   "type": "block",
+   "code": "game:bowl-*-fired",
    "quantity": 4
   }
  },

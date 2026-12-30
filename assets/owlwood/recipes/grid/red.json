@@ -3,34 +3,34 @@
  "width": 3,
  "height": 2,
  "ingredients": {
-  "S": {
-   "type": "item",
-   "code": "game:stick",
-   "quantity": 6
-  },
-  "F": {
-   "type": "item",
-   "code": "game:flaxfibers",
-   "quantity": 8
-  },
   "W": {
    "type": "item",
    "code": "game:plank-*",
    "quantity": 8
-  },
-  "G": {
-   "type": "item",
-   "code": "owlwood:chickenfeed",
-   "quantity": 1
   },
   "I": {
    "type": "item",
    "code": "owlwood:petals-red",
    "quantity": 1
   },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 8
+  },
   "V": {
    "type": "item",
    "code": "owlwood:vinerug",
+   "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 6
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
    "quantity": 1
   }
  },

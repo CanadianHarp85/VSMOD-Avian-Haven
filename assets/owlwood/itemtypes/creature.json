@@ -1,0 +1,159 @@
+{
+ "code": "creature",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "owl",
+    "snowyowl",
+    "bluebird",
+    "redbird",
+    "finch",
+    "sparrow",
+    "chickadee",
+    "dove",
+    "crow",
+    "hawk",
+    "parrot",
+    "duck",
+    "squirrel"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "owlwood:entity/{type}"
+ },
+ "texturesByType": {
+  "creature-owl": {
+   "pelt": {
+    "base": "owlwood:entity/pelt"
+   }
+  },
+  "creature-snowyowl": {
+   "pelt": {
+    "base": "owlwood:entity/snow"
+   }
+  },
+  "creature-bluebird": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-redbird": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-finch": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-sparrow": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-chickadee": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-dove": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-crow": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-hawk": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-parrot": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-duck": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "creature-squirrel": {
+   "pelt": {
+    "base": "owlwood:entity/pelt"
+   }
+  }
+ },
+ "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ]
+ },
+ "guiTransform": {
+  "rotate": true,
+  "translation": {
+   "x": 0,
+   "y": 3,
+   "z": 0
+  },
+  "rotation": {
+   "x": -7,
+   "y": -37,
+   "z": -180
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.32,
+   "z": 0.5
+  },
+  "scale": 1.55
+ },
+ "fpHandTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "scale": 1
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -0.5,
+   "y": -0.1,
+   "z": -0.4
+  },
+  "rotation": {
+   "x": 180,
+   "y": -16,
+   "z": -158
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.1,
+   "z": 0.5
+  },
+  "scale": 0.8
+ },
+ "groundTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "scale": 2.5
+ }
+}

@@ -34,15 +34,24 @@ public class Feeder : BlockEntity, IAnimalFoodSource {
     }
     void Visit(float dt){
         if(!Block.Code.Path.Contains("tall") && Api.World.Rand.Next(8)==0)
-            Api.World.PlaySoundAt(new AssetLocation("game:sounds/creature/chicken/chick1"),Pos.X+.5,Pos.Y+.5,Pos.Z+.5,null,true,14,.4f);
-        if(registry==null || Block.Code.Path.Contains("cabin"))return;
-        var bird=Api.World.GetNearestEntity(Position,28,18,e=>e is Animal a && a.Small && a.Alive) as Animal;
+            Api.World.PlaySoundAt(new AssetLocation("owlwood:sounds/chirp"+Api.World.Rand.Next(1,4)),Pos.X+.5,Pos.Y+.5,Pos.Z+.5,null,true,18,.5f);
+        if(registry==null || !Attracts)return;
+        var bird=Api.World.GetNearestEntity(Position,28,18,e=>e is Animal a && a.Small && a.Alive && a.Food==null) as Animal;
         if(bird!=null)bird.Food=this;
+    }
+    bool Attracts=>!Block.Code.Path.Contains("cabin");
+    /// <summary>Where a bird sits to eat: on the roof, or beside a feeder that hangs from a ceiling.</summary>
+    public Vec3d Perch(Vec3d from){
+        var acc=Api.World.BlockAccessor;
+        bool Free(BlockPos p)=>!(acc.GetBlock(p).GetCollisionBoxes(acc,p)?.Length>0);
+        if(Free(Pos.UpCopy()))return Pos.ToVec3d().Add(.5,1.01,.5);
+        return BlockFacing.HORIZONTALS.Where(f=>Free(Pos.AddCopy(f))).Select(f=>Pos.ToVec3d().Add(.5+f.Normali.X*.75,.15,.5+f.Normali.Z*.75))
+            .OrderBy(v=>v.SquareDistanceTo(from)).FirstOrDefault();
     }
     public override void OnBlockRemoved() { registry?.RemovePOI(this); base.OnBlockRemoved(); }
     public override void OnBlockUnloaded() { registry?.RemovePOI(this); base.OnBlockUnloaded(); }
-    public bool IsSuitableFor(Entity e,CreatureDiet diet) => e.Code.Domain=="game" &&
-        (e.Code.Path.StartsWith("chicken-") || e is Animal a && a.Small) && Api.World.BlockAccessor.GetBlockEntity(Pos)==this && Block.LastCodePart()=="full";
+    public bool IsSuitableFor(Entity e,CreatureDiet diet) =>
+        (e.Code.Domain=="game" && e.Code.Path.StartsWith("chicken-") || e is Animal a && a.Small && Attracts) && Api.World.BlockAccessor.GetBlockEntity(Pos)==this && Block.LastCodePart()=="full";
     public float ConsumeOnePortion(Entity e) {
         if(!IsSuitableFor(e,null)) return 0;
         Api.World.BlockAccessor.SetBlock(Api.World.GetBlock(Block.CodeWithParts("empty")).Id,Pos);

@@ -1,7 +1,7 @@
 import math,copy
 from PIL import ImageDraw
 lang=json.loads((root/'lang/en.json').read_text())
-palette=dict(pine='b67b49',cedar='99533b',oak='764528',dark='3d291d',black='171318',iron='645e55',straw='e5ba68',teal='158779',glass='afdede',white='faf4dd',purple='8d57ab',orange='df7729',green='688934',blue='377bc4',red='bd3930',yellow='efbe30',seed='97602e',grey='9d968b',cream='ebcd99',brown='665142',navy='283449',gold='e69d39',forest='175542')
+palette=dict(pine='b67b49',cedar='99533b',oak='764528',dark='3d291d',black='171318',iron='645e55',straw='e5ba68',teal='158779',glass='afdede',white='faf4dd',purple='8d57ab',orange='df7729',green='688934',blue='377bc4',red='bd3930',yellow='efbe30',seed='97602e',grey='9d968b',cream='ebcd99',brown='665142',navy='283449',gold='e69d39',forest='175542',sky='5b9fe0',rust='b35a2c',slate='4a5058',tan='d3a873',lime='7cc043',mask='26141a')
 def rgb(c):return tuple(bytes.fromhex(palette[c]))
 atlas=Image.new('RGBA',(128,64))
 for i,c in enumerate(palette):
@@ -29,7 +29,7 @@ def block(code,title,cls='Block',be=None,width=14,height=15,angle=0,base=None,dr
     data={'code':code,'class':cls,'shape':dict(base='owlwood:'+path,rotateY=angle),'textures':dict(haven=dict(base='owlwood:entity/haven')),'drawtype':'json','blockMaterial':'Wood','sideopaque':{'all':False},'sidesolid':{'all':False},'lightabsorption':0,'resistance':.6,'collisionbox':bounds,'selectionbox':bounds}
     if be:data['entityClass']=be
     if light:data['lightHsv']=[7,1,10]
-    if not drop:data['creativeinventory']={'general':['*']}
+    if not drop:data['creativeinventory']=tabs()
     else:data['drops']=[dict(type='block',code='owlwood:'+drop,quantity=dict(avg=1,var=0))]
     save('blocktypes/'+code,data|extra)
     lang['block-'+code]=title
@@ -54,7 +54,7 @@ def icon(code,title,c,kind='bag',cls='Item'):
         pen.line((4,6,11,6),rgb('dark'),2)
         for x in range(4,12):pen.point((x,random.randrange(9,14)),rgb('straw'))
     pic.save(root/('textures/item/'+code+'.png'))
-    save('itemtypes/'+code,{'code':code,'class':cls,'texture':dict(base='owlwood:item/'+code),'creativeinventory':{'general':['*']},'maxstacksize':1 if kind=='book' else 64})
+    save('itemtypes/'+code,{'code':code,'class':cls,'texture':dict(base='owlwood:item/'+code),'creativeinventory':tabs(),'maxstacksize':1 if kind=='book' else 64})
     lang['item-'+code]=title
 icon('chickenfeed','Chicken feed','oak')
 icon('cricket','Giant cricket','forest','bug')
@@ -81,7 +81,14 @@ B(11,12,3,4,.5,4,'pine');B(12.5,12.5,4.5,1,.08,1,'dark')
 for x,a in [(10,40),(12.5,-40)]:B(x,13,10,3.5,.6,4,'dark',a)
 block('carpenterssmallworkspace',"Carpenter’s Small Workspace",'AvianBench','AvianPlans',16,12)
 def disk(y,r,h,c):
-    for i in range(3):B(8-r,y,8-r*.57,2*r,h,1.14*r,c,ry=60*i)
+    for i in range(3):B(8-r,y-.015*i,8-r*.57,2*r,h+.03*i,1.14*r,c,ry=60*i)
+def gable(x,y0,y,z,w,d,c,angle,roofy,steps=6):
+    """Stacked boxes that fill the triangle under a roof without poking through it."""
+    t=math.tan(math.radians(angle));under_=roofy+.4-.4/math.cos(math.radians(angle))-.08
+    h=(under_-y0)/steps
+    for j in range(steps):
+        half=min(w/2,(under_-(y0+(j+1)*h))/t)
+        if half>.15:B(x-half,y0+j*h,z+.02*(j+1),2*half,h+.01,d-.04*(j+1),c)
 def roof(x,y,z,w,d,c,angle=35):
     for side in [-1,1]:
         length=w/2/math.cos(math.radians(angle))
@@ -111,7 +118,9 @@ for style in ['cabin','tall','gazebo']:
             for j in range(5 if tall else 7):disk((11.4 if tall else 8.5)+j*.85,(4.1-j*.78 if tall else 6.8-j*.95),.88,'teal')
             B(7.8,14,7.8,.4,2,.4,'iron')
         code='birdfeeder-'+style+'-'+fill
-        block(code,'Birdfeeder '+style.title()+(' (filled)' if fill=='full' else ''),'AvianFeeder','AvianFood',9 if style=='tall' else 15,13 if style=='cabin' else 16,drop=code.replace('full','empty') if fill=='full' else None)
+        block(code,'Birdfeeder '+style.title()+(' (filled)' if fill=='full' else ''),'AvianFeeder','AvianFood',9 if style=='tall' else 15,13 if style=='cabin' else 16,drop=code.replace('full','empty') if fill=='full' else None,
+            # Slimmer than the model: a chicken must get within .6 blocks of the center to eat, corners included.
+            extra={} if style=='tall' else dict(collisionbox=dict(x1=.14,y1=0,z1=.14,x2=.86,y2=13/16 if style=='cabin' else 1,z2=.86)))
 def hole(x,y,z,r):
     B(x-r,y-r*.6,z,2*r,1.2*r,.16,'black')
     B(x-r*.6,y-r,z-.02,1.2*r,2*r,.16,'black')
@@ -127,7 +136,7 @@ for style,colors in dict(leanto=['purple','orange','green'],aframe=['blue','red'
             B(.5,0,5,15,1,11,'pine')
             for x,h,z in [(3,5,6),(13,5,6),(8,12,7)]:
                 B(x-2.45,1,z,4.9,h,16-z,c)
-                for j in range(3):B(x-2+j*.6,h+1+j*.55,z,4-j*1.2,.55,16-z,c)
+                gable(x,h+1,0,z,4.9,16-z,c,35,h+2.6)
                 roof(x,h+2.6,z-.7,5.9,16.7-z,'cream' if color=='white' else 'pine')
                 hole(x,h-1,z-.14,.96)
             B(6,1,5,4,4,2,c);B(7,1,4.8,2,3,.3,'black');roof(8,6,4,5,3,'pine')
@@ -139,7 +148,7 @@ for style,colors in dict(leanto=['purple','orange','green'],aframe=['blue','red'
         else:
             crude=style=='crude';z=6 if crude else 3
             B(2,0,z-2,12,1,12,c);B(3,1,z,10,8,10,'pine' if crude else c)
-            for j in range(5):B(3+j,9+j, z,10-2*j,1,10,'pine' if crude else c)
+            gable(8,9,0,z,10,10,'pine' if crude else c,45,14,8)
             roof(8,14,z-1,13,11,'brown' if crude else c,45)
             hole(8,7.2,z-.15,1.45)
             if crude:B(7.7,4,2,.6,.6,4,'iron')
@@ -189,29 +198,78 @@ for x in range(48):
 snowtex.save(root/'textures/entity/snow.png')
 save('entities/snowyowl',snow)
 lang.update({'entity-snowyowl':'Snowy owl','item-creature-snowyowl':'Snowy owl'})
-for name,colors in dict(bluebird='blue orange navy',crow='black navy black',redbird='red red dark',finch='yellow cream black',parrot='red yellow blue',dove='white cream grey',sparrow='brown cream oak',chickadee='black white grey',hawk='oak cream dark',duck='forest brown grey').items():
-    head,chest,wing=colors.split()
+# Each species: main, breast, wing, wing tip, tail and beak color, then its own shape.
+# body (length, height, width), head size, beak (length, height), tail (length, width, tilt)
+species=dict(
+ bluebird=dict(c='blue rust sky navy navy black',body=(7,4,4.6),head=3.9,beak=(1.3,.8),tail=(3.5,3,-10),belly='white'),
+ redbird=dict(c='red red red dark red orange',body=(7,4.2,4.6),head=3.9,beak=(1.5,1.5),tail=(4.5,2.6,-14),crest='red',mask='mask'),
+ finch=dict(c='yellow yellow black white black orange',body=(6.4,3.8,4.4),head=3.7,beak=(1.2,1.2),tail=(3,2.6,-10),cap='black'),
+ sparrow=dict(c='brown cream oak dark oak slate',body=(6.6,4,4.6),head=3.8,beak=(1.1,1.1),tail=(3.2,2.4,-6),cap='cedar',mask='black'),
+ chickadee=dict(c='grey cream slate white slate black',body=(6,4.4,5),head=4.3,beak=(.9,.7),tail=(3.6,2,-8),cap='black',mask='black',cheek='white'),
+ dove=dict(c='grey tan grey slate white slate',body=(8,4.4,4.8),head=3.3,beak=(1.4,.6),tail=(5.5,3.2,-6)),
+ crow=dict(c='black black black mask black slate',body=(8,4.2,4.6),head=3.9,beak=(2.7,1.3),tail=(4.5,3.4,-10)),
+ hawk=dict(c='oak cream oak dark rust gold',body=(8,4.8,5),head=3.9,beak=(1.3,1.2),tail=(4.6,4.4,-8),hook='dark',span=1.25,bars='oak',brow='dark'),
+ parrot=dict(c='red red yellow blue blue cream',body=(7,4.6,4.6),head=4.2,beak=(1.6,2),tail=(8,2,-24),hook='black',cheek='white'),
+ duck=dict(c='grey brown brown slate white orange',body=(9,4.2,6),head=3.7,beak=(2.4,.7),tail=(2,3,22),neck='forest',collar='white',span=.8))
+for name,d in species.items():
+    main,chest,wing,tip,tail,bill=d['c'].split()
+    L,H,W=d['body'];h=d['head'];legs=.9 if name=='duck' else 1.8
+    x0=4;y0=legs;z0=8-W/2;duck=name=='duck'
     parts=[]
-    B(4,2,5.5,8,4,5,chest,name='body')
-    B(2,4,5.6,4,4,4.8,head,name='head')
-    B(.3,4.7,7,2,1,2,'black' if name in ['crow','sparrow','chickadee'] else 'gold')
-    B(11,4,6,5 if name=='parrot' else 3,1,4,wing,-12)
-    if name=='redbird':B(4,7,7,2,2,2,'red',-25)
-    if name=='duck':B(1,4.6,6.6,2,1,2.8,'orange')
+    B(x0,y0,z0,L,H,W,main,name='body')
+    B(x0-.45,y0-.3,z0+.35,L*.55,H*.72,W-.7,chest,name='breast')
+    B(x0+L*.45,y0-.25,z0+.6,L*.45,1.2,W-1.2,d.get('belly',chest),name='belly')
+    for j in range(3 if 'bars' in d else 0):B(x0-.52,y0+.5+j*.9,z0+.9+j%2*.5,.2,.35,W-2.6,d['bars'],name='bar'+str(j))
+    hx=x0-h*.55;hy=y0+H-h*.3+(2.2 if duck else 0);hz=8-h/2
+    if duck:
+        B(x0-.7,y0+H-1.6,8-1.3,2.6,3.6,2.6,d['neck'],name='neck')
+        B(x0-.85,y0+H-.5,8-1.45,2.9,.6,2.9,d['collar'],name='collar')
+    B(hx,hy,hz,h,h*.92,h,d.get('neck',main),name='head',pivot=[hx+h*.6,hy,8])
+    at=len(parts)
+    bl,bh=d['beak'];by=hy+h*.3
+    if duck:
+        B(hx-bl+.2,by-.1,8-1.2,bl,bh,2.4,bill,name='beak')
+    else:
+        B(hx-bl+.1,by+(.5 if 'hook' in d else 0),8-.75,bl,bh-(.5 if 'hook' in d else 0),1.5,bill,name='beak')
+        if 'hook' in d:B(hx-bl+.05,by-.25,8-.6,.7,1.1,1.2,d['hook'],name='hook')
+    if 'mask' in d:B(hx-.12,hy-.05,8-h*.36,h*.4,h*.32,h*.72,d['mask'],name='mask')
+    if 'cap' in d:B(hx-.1,hy+h*.72,hz-.1,h+.25,h*.28,h+.2,d['cap'],name='cap')
+    if 'crest' in d:
+        B(hx+h*.2,hy+h*.8,8-.8,h*.7,1.3,1.6,d['crest'],18,name='crest')
+        B(hx+h*.65,hy+h*1.1,8-.55,h*.5,1.1,1.1,d['crest'],34,name='crest2')
     for i in [0,1]:
-        B(2.6,6,5.4+4.8*i,1,1,.42,'white')
-        B(2.65,6.1,5.3+5*i,.75,.75,.4,'black')
-        B(5,0,6+i*3,2,2,1,'gold')
-        span=2 if name=='duck' else 7
-        B(5,5,10 if i else 6-span,6,1,span,wing,pivot=[6,5,10 if i else 6],name='wing'+str(i))
+        side=hz+h if i else hz
+        if 'cheek' in d:B(hx+h*.25,hy+h*.12,side-.12,h*.6,h*.42,.24,d['cheek'],name='cheek'+str(i))
+        B(hx+h*.2,hy+h*.46,side-.2,1,1,.4,'white' if name in ['crow','redbird','hawk','duck'] or main=='black' else 'cream',name='rim'+str(i))
+        B(hx+h*.2+.13,hy+h*.46+.13,side-.27,.74,.74,.54,'black',name='pupil'+str(i))
+        if 'brow' in d:B(hx+h*.1,hy+h*.46+.95,side-.3,1.6,.3,.6,d['brow'],12,name='brow'+str(i))
+        B(5.6,0,8+(-1.6 if i==0 else .6),1,y0+.2,1,bill if duck else 'gold',name='leg'+str(i))
+        B(4.4,0,8+(-1.8 if i==0 else .4),2,.35,1.4,bill if duck else 'gold',name='toes'+str(i))
+    kids=parts[at:]
+    under([p for p in parts if p['name']=='head'][0],[k for k in kids if k['name'][:3] in ('bea','hoo','mas','cap','cre','che','rim','pup','bro')])
+    tl,tw,tilt=d['tail']
+    B(x0+L-.6,y0+H-1.5,8-tw/2,tl,.8,tw,tail,tilt,pivot=[x0+L-.6,y0+H-1,8],name='tail')
+    span=d.get('span',1)
+    def feather(n,x,y,z,w,h_,dd,pivot):B(x,y,z,w,h_,dd,tip if n.startswith('hand') else wing,pivot=pivot,name=n)
+    wings(x0+.9,y0+H-.9,z0,z0+W,L*.68,H*.86*min(span,1.1),H*.95*span,.85,feather)
+    under(parts[0],parts[1:])
     parts[0]['attachmentpoints']=[dict(code='Center',posX=4,posY=2,posZ=2.5)]
-    shape('entity/'+name,[anim] if 'wing0' in anim['keyframes'][0]['elements'] else loadjson('shapes/entity/owl')['animations'])
+    shape('entity/'+name,animations(y0+1))
     bird=copy.deepcopy(owl);bird['code']=name;bird['drops']=[]
-    scale=1.2 if name in ['duck','hawk','crow','parrot'] else .68
-    bird['hitboxSize']=dict(x=.46*scale,y=.52*scale);bird['eyeHeight']=.38*scale
-    bird['client'].update(size=scale,textures=dict(haven=dict(base='owlwood:entity/haven')),shape=dict(base='owlwood:entity/'+name))
+    scale=dict(duck=1.05,hawk=1.25,crow=1.1,parrot=1.05,dove=.8).get(name,.66)
+    bird['hitboxSize']=dict(x=round(.5*scale,2),y=round(.6*scale,2));bird['eyeHeight']=round(.45*scale,2)
+    bird['client'].update(size=scale,textures=dict(haven=dict(base='owlwood:entity/haven')),shape=dict(base='owlwood:entity/'+name),animations=clips(1.3 if scale>1 else 2.4))
     save('entities/'+name,bird)
     lang['entity-'+name]=lang['item-creature-'+name]=name.title()
+# Creative items that place the animals
+animals=['owl','snowyowl',*species,'squirrel']
+def tex(n):return dict(pelt=dict(base='owlwood:entity/'+('snow' if n=='snowyowl' else 'pelt'))) if n in ['owl','snowyowl','squirrel'] else dict(haven=dict(base='owlwood:entity/haven'))
+view=dict(rotate=True,translation=dict(x=0,y=3,z=0),rotation=dict(x=-7,y=-37,z=-180),origin=dict(x=.5,y=.32,z=.5))
+save('itemtypes/creature',{'code':'creature','class':'ItemCreature','maxstacksize':64,'variantgroups':[dict(code='type',states=animals)],
+    'shape':dict(base='owlwood:entity/{type}'),'texturesByType':{'creature-'+n:tex(n) for n in animals},'creativeinventory':tabs('creatures'),
+    'guiTransform':view|dict(scale=1.55),'fpHandTransform':dict(translation=dict(x=0,y=0,z=0),scale=1),
+    'tpHandTransform':dict(translation=dict(x=-.5,y=-.1,z=-.4),rotation=dict(x=180,y=-16,z=-158),origin=dict(x=.5,y=.1,z=.5),scale=.8),'groundTransform':dict(translation=dict(x=0,y=0,z=0),scale=2.5)})
+lang.update({'game:tabname-almostmods':'AlmostMods','book-new':'Spotted: {0} ({1}/12)','book-known':'{0} is already in this book ({1}/12)','book-none':'No bird in clear view within 36 blocks.'})
 for style in ['tall','gazebo','cabin']:
     lang['blockdesc-birdfeeder-'+style+'-empty']='Right-click with chicken feed, grain, seeds, worms, grubs, termites or a giant cricket.'
 save('lang/en',lang)

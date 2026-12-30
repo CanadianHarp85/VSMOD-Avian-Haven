@@ -5,6 +5,9 @@
   "base": "owlwood:item/petals-red"
  },
  "creativeinventory": {
+  "almostmods": [
+   "*"
+  ],
   "general": [
    "*"
   ]

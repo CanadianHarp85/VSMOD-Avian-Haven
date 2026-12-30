@@ -1,0 +1,13 @@
+{
+ "code": "feather-yellow",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/feather-yellow"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

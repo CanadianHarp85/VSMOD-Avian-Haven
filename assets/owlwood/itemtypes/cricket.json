@@ -1,0 +1,13 @@
+{
+ "code": "cricket",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/cricket"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

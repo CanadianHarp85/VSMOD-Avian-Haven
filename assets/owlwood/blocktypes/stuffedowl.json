@@ -1,0 +1,43 @@
+{
+ "code": "stuffedowl",
+ "entityClass": "OwlwoodGardenOwl",
+ "blockMaterial": "Wood",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "drawtype": "json",
+ "shape": {
+  "base": "owlwood:block/stuffedowl"
+ },
+ "textures": {
+  "pelt": {
+   "base": "owlwood:entity/pelt"
+  }
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "lightabsorption": 0,
+ "resistance": 0.6,
+ "collisionbox": {
+  "x1": 0.25,
+  "x2": 0.75,
+  "y1": 0,
+  "y2": 1,
+  "z1": 0.18,
+  "z2": 0.75
+ },
+ "selectionbox": {
+  "x1": 0.25,
+  "x2": 0.75,
+  "y1": 0,
+  "y2": 1,
+  "z1": 0.18,
+  "z2": 0.75
+ }
+}

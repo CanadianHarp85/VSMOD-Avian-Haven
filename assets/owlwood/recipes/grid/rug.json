@@ -1,0 +1,17 @@
+{
+ "ingredientPattern": "RR,RR",
+ "width": 2,
+ "height": 2,
+ "ingredients": {
+  "R": {
+   "type": "block",
+   "code": "game:wildvine-section-north",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "owlwood:vinerug",
+  "quantity": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "ingredientPattern": "AT",
+ "width": 2,
+ "height": 1,
+ "ingredients": {
+  "T": {
+   "type": "item",
+   "code": "owlwood:cricket",
+   "quantity": 1
+  },
+  "A": {
+   "type": "item",
+   "code": "game:grain-*",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "owlwood:chickenfeed",
+  "quantity": 1
+ }
+}

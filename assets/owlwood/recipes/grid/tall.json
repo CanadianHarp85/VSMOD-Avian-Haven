@@ -1,0 +1,27 @@
+{
+ "ingredientPattern": "G,B,F",
+ "width": 1,
+ "height": 3,
+ "ingredients": {
+  "B": {
+   "type": "block",
+   "code": "game:bowl-*-fired",
+   "quantity": 4
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
+   "quantity": 4
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 4
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdfeeder-tall-empty",
+  "quantity": 1
+ }
+}

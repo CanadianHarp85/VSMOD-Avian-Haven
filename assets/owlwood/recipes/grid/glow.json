@@ -1,0 +1,22 @@
+{
+ "ingredientPattern": "XI",
+ "width": 2,
+ "height": 1,
+ "ingredients": {
+  "X": {
+   "type": "block",
+   "code": "owlwood:birdhouse-inn-wood-north",
+   "quantity": 1
+  },
+  "I": {
+   "type": "item",
+   "code": "owlwood:shard",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-inn-white-north",
+  "quantity": 1
+ }
+}

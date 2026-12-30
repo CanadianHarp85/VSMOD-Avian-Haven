@@ -1,0 +1,55 @@
+{
+ "code": "giantcricket",
+ "class": "Block",
+ "shape": {
+  "base": "owlwood:block/giantcricket",
+  "rotateY": 0
+ },
+ "textures": {
+  "haven": {
+   "base": "owlwood:entity/haven"
+  }
+ },
+ "drawtype": "json",
+ "blockMaterial": "Wood",
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "lightabsorption": 0,
+ "resistance": 0.6,
+ "collisionbox": null,
+ "selectionbox": {
+  "x1": 0.15625,
+  "y1": 0,
+  "z1": 0.15625,
+  "x2": 0.84375,
+  "y2": 0.3125,
+  "z2": 0.84375
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "RightClickPickup",
+   "properties": {
+    "dropsPickupMode": true
+   }
+  }
+ ],
+ "drops": [
+  {
+   "type": "item",
+   "code": "owlwood:cricket",
+   "quantity": {
+    "avg": 1,
+    "var": 0
+   }
+  }
+ ]
+}

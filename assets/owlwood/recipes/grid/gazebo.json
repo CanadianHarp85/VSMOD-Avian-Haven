@@ -1,0 +1,32 @@
+{
+ "ingredientPattern": "GB,SF",
+ "width": 2,
+ "height": 2,
+ "ingredients": {
+  "B": {
+   "type": "block",
+   "code": "game:bowl-*-fired",
+   "quantity": 6
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 6
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
+   "quantity": 6
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 12
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdfeeder-gazebo-empty",
+  "quantity": 1
+ }
+}

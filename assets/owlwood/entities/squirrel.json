@@ -1,0 +1,92 @@
+{
+ "class": "OwlwoodAnimal",
+ "code": "squirrel",
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land"
+ ],
+ "weight": 1,
+ "hitboxSize": {
+  "x": 0.38,
+  "y": 0.48
+ },
+ "eyeHeight": 0.35,
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "owlwood:entity/squirrel"
+  },
+  "textures": {
+   "pelt": {
+    "base": "owlwood:entity/pelt"
+   }
+  },
+  "behaviors": [
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "animationSpeed": 0.45,
+    "blendMode": "Average",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "health",
+    "currenthealth": 3,
+    "maxhealth": 3
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 12
+   }
+  ],
+  "spawnconditions": {
+   "worldgen": {
+    "tryOnlySurface": true,
+    "insideBlockCodes": [
+     "game:air",
+     "game:tallgrass-*"
+    ],
+    "groupSize": {
+     "avg": 1,
+     "var": 0
+    },
+    "TriesPerChunk": {
+     "avg": 0.08,
+     "var": 0
+    }
+   },
+   "runtime": {
+    "tryOnlySurface": true,
+    "insideBlockCodes": [
+     "game:air",
+     "game:tallgrass-*"
+    ],
+    "groupSize": {
+     "avg": 1,
+     "var": 0
+    },
+    "group": "neutral",
+    "chance": 0.005,
+    "maxQuantity": 4
+   },
+   "climate": {
+    "minForestOrShrubs": 0.25,
+    "minTemp": -10,
+    "maxTemp": 30
+   }
+  }
+ },
+ "drops": []
+}

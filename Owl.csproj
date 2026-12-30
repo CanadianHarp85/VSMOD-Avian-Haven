@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+<ItemGroup><Reference Include="VintagestoryAPI" HintPath="$(APPDATA)/Vintagestory/VintagestoryAPI.dll" Private="false"/><Reference Include="VSEssentials" HintPath="$(APPDATA)/Vintagestory/Mods/VSEssentials.dll" Private="false"/><Reference Include="VSSurvivalMod" HintPath="$(APPDATA)/Vintagestory/Mods/VSSurvivalMod.dll" Private="false"/></ItemGroup>
+</Project>

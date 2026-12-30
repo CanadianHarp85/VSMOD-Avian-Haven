@@ -1,0 +1,11 @@
+{
+ "code": "owlskin",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "texture": {
+  "base": "owlwood:item/owlskin"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "code": "petals-blue",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/petals-blue"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

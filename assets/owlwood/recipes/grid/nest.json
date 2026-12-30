@@ -1,0 +1,22 @@
+{
+ "ingredientPattern": "S_S,FSF",
+ "width": 3,
+ "height": 2,
+ "ingredients": {
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 1
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-nest",
+  "quantity": 1
+ }
+}

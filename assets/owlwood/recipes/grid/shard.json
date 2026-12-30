@@ -1,0 +1,17 @@
+{
+ "ingredientPattern": "Q",
+ "width": 1,
+ "height": 1,
+ "ingredients": {
+  "Q": {
+   "type": "item",
+   "code": "game:clearquartz",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "owlwood:shard",
+  "quantity": 2
+ }
+}

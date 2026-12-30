@@ -1,0 +1,13 @@
+{
+ "code": "shard",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/shard"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

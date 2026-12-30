@@ -1,0 +1,45 @@
+{
+ "code": "birdfeeder-tall-empty",
+ "class": "AvianFeeder",
+ "shape": {
+  "base": "owlwood:block/birdfeeder-tall-empty",
+  "rotateY": 0
+ },
+ "textures": {
+  "haven": {
+   "base": "owlwood:entity/haven"
+  }
+ },
+ "drawtype": "json",
+ "blockMaterial": "Wood",
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "lightabsorption": 0,
+ "resistance": 0.6,
+ "collisionbox": {
+  "x1": 0.21875,
+  "y1": 0,
+  "z1": 0.21875,
+  "x2": 0.78125,
+  "y2": 1.0,
+  "z2": 0.78125
+ },
+ "selectionbox": {
+  "x1": 0.21875,
+  "y1": 0,
+  "z1": 0.21875,
+  "x2": 0.78125,
+  "y2": 1.0,
+  "z2": 0.78125
+ },
+ "entityClass": "AvianFood",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ }
+}

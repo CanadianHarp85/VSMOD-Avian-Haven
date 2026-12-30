@@ -1,0 +1,27 @@
+{
+ "ingredientPattern": "FP,SP",
+ "width": 2,
+ "height": 2,
+ "ingredients": {
+  "P": {
+   "type": "item",
+   "code": "game:paper-parchment",
+   "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 1
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "owlwood:birdbook",
+  "quantity": 1
+ }
+}

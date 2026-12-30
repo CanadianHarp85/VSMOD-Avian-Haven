@@ -1,0 +1,22 @@
+{
+ "ingredientPattern": "SW",
+ "width": 2,
+ "height": 1,
+ "ingredients": {
+  "W": {
+   "type": "item",
+   "code": "game:plank-*",
+   "quantity": 2
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 2
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-crude-north",
+  "quantity": 1
+ }
+}

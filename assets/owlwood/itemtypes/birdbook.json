@@ -1,0 +1,13 @@
+{
+ "code": "birdbook",
+ "class": "AvianBook",
+ "texture": {
+  "base": "owlwood:item/birdbook"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 1
+}

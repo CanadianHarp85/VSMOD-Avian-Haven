@@ -1,0 +1,13 @@
+{
+ "code": "chickenfeed",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/chickenfeed"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

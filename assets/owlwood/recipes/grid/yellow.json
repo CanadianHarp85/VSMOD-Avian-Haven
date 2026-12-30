@@ -1,0 +1,42 @@
+{
+ "ingredientPattern": "GSF,VWI",
+ "width": 3,
+ "height": 2,
+ "ingredients": {
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 6
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 8
+  },
+  "W": {
+   "type": "item",
+   "code": "game:plank-*",
+   "quantity": 8
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
+   "quantity": 1
+  },
+  "I": {
+   "type": "item",
+   "code": "owlwood:petals-yellow",
+   "quantity": 1
+  },
+  "V": {
+   "type": "item",
+   "code": "owlwood:vinerug",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-aframe-yellow",
+  "quantity": 1
+ }
+}

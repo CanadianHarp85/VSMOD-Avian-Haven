@@ -1,0 +1,17 @@
+{
+ "ingredientPattern": "D",
+ "width": 1,
+ "height": 1,
+ "ingredients": {
+  "D": {
+   "type": "block",
+   "code": "game:flower-cornflower-free",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "owlwood:petals-blue",
+  "quantity": 2
+ }
+}

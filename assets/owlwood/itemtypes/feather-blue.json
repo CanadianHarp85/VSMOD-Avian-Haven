@@ -1,0 +1,13 @@
+{
+ "code": "feather-blue",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/feather-blue"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

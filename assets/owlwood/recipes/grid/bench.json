@@ -1,0 +1,27 @@
+{
+ "ingredientPattern": "WWW,SFS,S_S",
+ "width": 3,
+ "height": 3,
+ "ingredients": {
+  "W": {
+   "type": "item",
+   "code": "game:plank-*",
+   "quantity": 1
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 1
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:carpenterssmallworkspace",
+  "quantity": 1
+ }
+}

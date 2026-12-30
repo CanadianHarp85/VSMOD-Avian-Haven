@@ -1,0 +1,65 @@
+{
+ "class": "OwlwoodAnimal",
+ "code": "owl",
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land"
+ ],
+ "weight": 1,
+ "hitboxSize": {
+  "x": 0.55,
+  "y": 0.75
+ },
+ "eyeHeight": 0.55,
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "owlwood:entity/owl"
+  },
+  "textures": {
+   "pelt": {
+    "base": "owlwood:entity/pelt"
+   }
+  },
+  "behaviors": [
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "animationSpeed": 1,
+    "blendMode": "Average",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "health",
+    "currenthealth": 6,
+    "maxhealth": 6
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 12
+   }
+  ]
+ },
+ "drops": [
+  {
+   "type": "item",
+   "code": "owlwood:owlskin",
+   "quantity": {
+    "avg": 1,
+    "var": 0
+   }
+  }
+ ]
+}

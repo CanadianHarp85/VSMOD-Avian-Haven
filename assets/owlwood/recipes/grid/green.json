@@ -1,0 +1,32 @@
+{
+ "ingredientPattern": "GS,WI",
+ "width": 2,
+ "height": 2,
+ "ingredients": {
+  "W": {
+   "type": "item",
+   "code": "game:plank-*",
+   "quantity": 5
+  },
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 12
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
+   "quantity": 1
+  },
+  "I": {
+   "type": "item",
+   "code": "owlwood:petals-green",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-leanto-green-north",
+  "quantity": 1
+ }
+}

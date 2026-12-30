@@ -1,0 +1,10 @@
+[
+ {
+  "op": "add",
+  "path": "/behaviors/0",
+  "value": {
+   "name": "AvianUnderStone"
+  },
+  "file": "game:blocktypes/stone/loosestones.json"
+ }
+]

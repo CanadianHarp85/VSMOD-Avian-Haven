@@ -1,0 +1,44 @@
+{
+ "code": "birdhouse-nest",
+ "class": "AvianMount",
+ "shape": {
+  "base": "owlwood:block/birdhouse-nest",
+  "rotateY": 0
+ },
+ "textures": {
+  "haven": {
+   "base": "owlwood:entity/haven"
+  }
+ },
+ "drawtype": "json",
+ "blockMaterial": "Wood",
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "lightabsorption": 0,
+ "resistance": 0.6,
+ "collisionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.25,
+  "z2": 0.875
+ },
+ "selectionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.25,
+  "z2": 0.875
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ }
+}

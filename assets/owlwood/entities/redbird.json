@@ -1,0 +1,57 @@
+{
+ "class": "OwlwoodAnimal",
+ "code": "redbird",
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land"
+ ],
+ "weight": 1,
+ "hitboxSize": {
+  "x": 0.3128,
+  "y": 0.3536
+ },
+ "eyeHeight": 0.2584,
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "owlwood:entity/redbird"
+  },
+  "textures": {
+   "haven": {
+    "base": "owlwood:entity/haven"
+   }
+  },
+  "behaviors": [
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "animationSpeed": 1,
+    "blendMode": "Average",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   }
+  ],
+  "size": 0.68
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "health",
+    "currenthealth": 6,
+    "maxhealth": 6
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 12
+   }
+  ]
+ },
+ "drops": []
+}

@@ -1,0 +1,13 @@
+{
+ "code": "vinerug",
+ "class": "Item",
+ "texture": {
+  "base": "owlwood:item/vinerug"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "maxstacksize": 64
+}

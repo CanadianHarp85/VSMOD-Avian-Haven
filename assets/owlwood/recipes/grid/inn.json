@@ -1,0 +1,37 @@
+{
+ "ingredientPattern": "GSF,HW_",
+ "width": 3,
+ "height": 2,
+ "ingredients": {
+  "S": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": 4
+  },
+  "F": {
+   "type": "item",
+   "code": "game:flaxfibers",
+   "quantity": 12
+  },
+  "W": {
+   "type": "item",
+   "code": "game:plank-*",
+   "quantity": 12
+  },
+  "G": {
+   "type": "item",
+   "code": "owlwood:chickenfeed",
+   "quantity": 1
+  },
+  "H": {
+   "type": "block",
+   "code": "game:hay-normal-ud",
+   "quantity": 1
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "owlwood:birdhouse-inn-wood-north",
+  "quantity": 1
+ }
+}

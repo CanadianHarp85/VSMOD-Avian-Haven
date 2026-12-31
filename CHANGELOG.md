@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+Build for Vintage Story 1.23.0-rc.1. Same features as 0.4.0, which stays the version for 1.22.8.
+
 ## 0.4.0
 
 Tested on dedicated servers with Vintage Story 1.22.8. Not yet played in a client.

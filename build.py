@@ -140,7 +140,7 @@ save('blocktypes/stuffedowl',dict(code='stuffedowl',entityClass='OwlwoodGardenOw
     lightabsorption=0,resistance=.6,collisionbox=bounds,selectionbox=bounds))
 exec(Path('haven.py').read_text())
 info=json.loads(Path('modinfo.json').read_text())
-release=Path('releases')/f"AvianHaven_m{info['version']}_VS1.22.8.zip"
+release=Path('releases')/f"AvianHaven_m{info['version']}_VS1.23.0-rc.1.zip"
 release.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(release,'w',zipfile.ZIP_DEFLATED) as z:
     z.write('modinfo.json');z.write('LICENSE','LICENSE.txt')

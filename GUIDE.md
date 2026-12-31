@@ -1,6 +1,6 @@
-# Avian Haven 0.4.0
+# Avian Haven 0.4.1
 
-Install only AvianHaven_m0.4.0_VS1.22.8.zip in Mods. Replace any previous Owlwood or Avian Haven ZIP. Both use the owlwood ID. Try a test world first. Owls hunt exposed livestock and natural flock records persist in the save.
+Install only AvianHaven_m0.4.1_VS1.23.0-rc.1.zip in Mods. Replace any previous Owlwood or Avian Haven ZIP. Both use the owlwood ID. Try a test world first. Owls hunt exposed livestock and natural flock records persist in the save.
 
 ## Carpenter’s Small Workspace
 

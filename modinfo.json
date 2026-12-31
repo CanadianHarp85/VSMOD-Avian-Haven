@@ -3,11 +3,11 @@
   "modid": "owlwood",
   "name": "Avian Haven",
   "authors": ["SniperGecko"],
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Birdwatching, carpentry, garden wildlife and feeders. Built with ChatGPT and Claude.",
   "website": "https://github.com/CanadianHarp85/VSMOD-Avian-Haven",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
-  "dependencies": { "game": "1.22.0", "survival": "" }
+  "dependencies": { "game": "1.23.0-rc.1", "survival": "" }
 }

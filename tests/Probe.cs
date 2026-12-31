@@ -110,7 +110,7 @@ public class P : ModSystem {
       if(n=="crow"){Hot.Itemstack.Attributes.RemoveAttribute("seen-crow");var wall=new BlockPos((int)(eye.X+v.X*10),(int)(eye.Y+v.Y*10),(int)(eye.Z+v.Z*10),0);ba.SetBlock(B("game:planks-oak-ud").Id,wall);int k=N();Use();T("book blocked by wall",N()==k);ba.SetBlock(0,wall);pe.Pos.Yaw=.5f;Use();T("book aim off",N()==k);pe.Pos.Yaw=0;Use();T("book crow again",N()==k+1);Use();T("book no dup",N()==k+1);}
       api.World.DespawnEntity(e,new EntityDespawnData{Reason=EnumDespawnReason.Removed});e.Alive=false;}
     var sb=new System.Text.StringBuilder();Hot.Itemstack.Item.GetHeldItemInfo(Hot,sb,w,false);L("book text: "+sb.ToString().Replace("\n"," | "));
-    var bytes=Hot.Itemstack.ToBytes();var st=new ItemStack();using(var br=new BinaryReader(new MemoryStream(bytes)))st.FromBytes(br);T("book save",st.Attributes.Count(k=>k.Key.StartsWith("seen-"))==12);Hot.Itemstack=null;}
+    var bytes=Hot.Itemstack.ToBytes();var st=new ItemStack();{var br=new BinarySpanReader(bytes);st.FromBytes(ref br);}T("book save",st.Attributes.Count(k=>k.Key.StartsWith("seen-"))==12);Hot.Itemstack=null;}
   void BenchT(){
     var p=new BlockPos(c.X+8,g,c.Z+2,0);ba.SetBlock(B("owlwood:carpenterssmallworkspace").Id,p);var be=(Bench)ba.GetBlockEntity(p);var inv=be.Inventory;
     void Clear(){for(int i=0;i<9;i++)inv[i].Itemstack=null;foreach(var x in pl.InventoryManager.Inventories.Values)foreach(var s in x)s.Itemstack=null;}
@@ -125,19 +125,19 @@ public class P : ModSystem {
         st.StackSize=ing.Quantity;if(st.StackSize>st.Collectible.MaxStackSize)T("stack size "+r.Name,false,st.Collectible.Code+" needs "+st.StackSize+" max "+st.Collectible.MaxStackSize);
         inv[i/r.Width*3+i%r.Width].Itemstack=st;}
       if(!ex)continue;tot++;
-      be.OnReceivedClientPacket(pl,2501,null);var o=Find(r.Output.ResolvedItemStack.Collectible.Code.ToString());
+      {BlockEntity.CachedAccessPerms cap=default;be.OnReceivedClientPacket(pl,2501,default(SerializedData),ref cap);}var o=Find(r.Output.ResolvedItemStack.Collectible.Code.ToString());
       bool empty=Enumerable.Range(0,9).All(i=>inv[i].Empty);
       if(o!=null&&o.StackSize==r.Output.ResolvedItemStack.StackSize&&empty)okc++;else T("craft "+r.Output.Code,false,"out="+o?.StackSize+" emptied="+empty);
       done.Add(r.Output.Code.Path);}
     T("bench crafts own recipes",okc==tot&&tot>0,okc+"/"+tot+" "+string.Join(",",done));
     foreach(var (tool,slot) in new[]{("saw-iron",9),("hammer-iron",10),("chisel-iron",11),("saw-copper",9)}){
       Clear();for(int i=9;i<12;i++)inv[i].Itemstack=null;var ts=St("game:"+tool);inv[slot].Itemstack=ts;
-      GridRecipe use=null;foreach(var r in w.GridRecipes){if(!r.Enabled||r.RequiresTrait!=null||r.Width>3||r.Height>3||r.ResolvedIngredients==null||r.Output?.ResolvedItemStack==null)continue;var tl=r.ResolvedIngredients.Where(i=>i?.IsTool==true).ToArray();if(tl.Length==1&&tl[0].SatisfiesAsIngredient(ts,false)&&r.ResolvedIngredients.All(i=>i==null||i.IsTool||i.ResolvedItemStack!=null||i.MatchingType!=EnumRecipeMatchType.Exact&&w.Collectibles.Any(x=>x.Code!=null&&i.SatisfiesAsIngredient(new ItemStack(x,64),false)))){use=r;break;}}
+      GridRecipe use=null;foreach(var r in w.GridRecipes){if(r.Output?.Code?.Path.StartsWith("crate")==true)continue;/* 1.23: planks alone also make a bookshelf */if(!r.Enabled||r.RequiresTrait!=null||r.Width>3||r.Height>3||r.ResolvedIngredients==null||r.Output?.ResolvedItemStack==null)continue;var tl=r.ResolvedIngredients.Where(i=>i?.IsTool==true).ToArray();if(tl.Length==1&&tl[0].SatisfiesAsIngredient(ts,false)&&r.ResolvedIngredients.All(i=>i==null||i.IsTool||i.ResolvedItemStack!=null||i.MatchingType!=EnumRecipeMatchType.Exact&&w.Collectibles.Any(x=>x.Code!=null&&i.SatisfiesAsIngredient(new ItemStack(x,64),false)))){use=r;break;}}
       if(use==null){L("no recipe for "+tool);continue;}
       int max=ts.Collectible.GetMaxDurability(ts),n=0,used=0;string res="";
       for(n=0;n<1000;n++){Clear();inv[slot].Itemstack=St("game:"+tool);
         for(int i=0;i<use.ResolvedIngredients.Length;i++){var ing=use.ResolvedIngredients[i];if(ing==null||ing.IsTool)continue;var st=ing.ResolvedItemStack?.Clone()??new ItemStack(w.Collectibles.First(x=>x.Code!=null&&ing.SatisfiesAsIngredient(new ItemStack(x,64),false)));st.StackSize=ing.Quantity;inv[i/use.Width*3+i%use.Width].Itemstack=st;}
-        be.OnReceivedClientPacket(pl,2501,null);
+        {BlockEntity.CachedAccessPerms cap=default;be.OnReceivedClientPacket(pl,2501,default(SerializedData),ref cap);}
         if(Enumerable.Range(0,9).Any(i=>!inv[i].Empty)){res="not crafted at "+n;break;}
         if(inv[slot].Empty){res="tool vanished";break;}
         used+=max-inv[slot].Itemstack.Collectible.GetRemainingDurability(inv[slot].Itemstack);}
@@ -158,7 +158,7 @@ public class P : ModSystem {
       var f=pos.FirstOrDefault(q=>ba.GetBlock(q).Code.Path=="giantcricket");if(f!=null){foreach(var x in pl.InventoryManager.Inventories.Values)foreach(var s in x)s.Itemstack=null;ba.GetBlock(f).OnBlockInteractStart(w,pl,new BlockSelection{Position=f,Face=BlockFacing.UP});bool h=pl.InventoryManager.Inventories.Values.Any(x=>x.Any(s=>s.Itemstack?.Collectible.Code.Path=="cricket"));T("cricket catch",h&&ba.GetBlock(f).Id==0);}
       foreach(var q in pos)ba.SetBlock(0,q);}),1500);}
   void Persist(){
-    var e=(EntityAgent)w.ClassRegistry.CreateEntity(w.GetEntityType(new AssetLocation("owlwood:owl")));e.WatchedAttributes.SetDouble("fedUntil",77);using var ms=new MemoryStream();e.ToBytes(new BinaryWriter(ms),false);ms.Position=0;var e2=(EntityAgent)w.ClassRegistry.CreateEntity(w.GetEntityType(new AssetLocation("owlwood:owl")));e2.FromBytes(new BinaryReader(ms),false);T("owl save",e2.WatchedAttributes.GetDouble("fedUntil")==77);}
+    var e=(EntityAgent)w.ClassRegistry.CreateEntity(w.GetEntityType(new AssetLocation("owlwood:owl")));e.WatchedAttributes.SetDouble("fedUntil",77);using var ms=new MemoryStream();e.ToBytes(new BinaryWriter(ms),false);ms.Position=0;var e2=(EntityAgent)w.ClassRegistry.CreateEntity(w.GetEntityType(new AssetLocation("owlwood:owl")));{var br2=new BinarySpanReader(ms.ToArray());e2.FromBytes(ref br2,false);}T("owl save",e2.WatchedAttributes.GetDouble("fedUntil")==77);}
   class Tr{public string n;public Entity e;public Vec3d s,l;public double max,minY=999,maxY=-999,path;public int still,maxStill,inSolid,t;}
   void Live(){
     var trs=new List<Tr>();Tr Track(string n,Entity e){var t=new Tr{n=n,e=e,s=e.Pos.XYZ,l=e.Pos.XYZ};trs.Add(t);return t;}

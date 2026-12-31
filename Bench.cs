@@ -1,4 +1,5 @@
 using Vintagestory.API.Common;
+using Vintagestory.API.Server;
 using Vintagestory.API.Client;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Datastructures;
@@ -39,7 +40,7 @@ public class Bench : BlockEntityContainer {
     }
     public override void OnBlockRemoved(){dialog?.TryClose();base.OnBlockRemoved();}
     public override void OnBlockUnloaded(){dialog?.TryClose();base.OnBlockUnloaded();}
-    public override void OnReceivedClientPacket(IPlayer p,int id,byte[] data){
+    public override void OnReceivedClientPacket(IServerPlayer p,int id,SerializedData data,ref CachedAccessPerms perms){
         if(!p.InventoryManager.OpenedInventories.Contains(inv) || p.Entity.Pos.XYZ.DistanceTo(Pos.ToVec3d())>9 ||
             !Api.World.Claims.TryAccess(p,Pos,EnumBlockAccessFlags.Use)) return;
         if(id<1000) inv.InvNetworkUtil.HandleClientPacket(p,id,data);
